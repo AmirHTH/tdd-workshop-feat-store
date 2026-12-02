@@ -345,6 +345,45 @@ Es obligatorio hacer un commit en cada fase (rojo, verde y refactor) para que el
 
 La nota mínima para aprobar es 5. Son suspenso directo: que el proyecto no compile, que haya tests en rojo o que el historial no muestre el ciclo TDD.
 
+### 9.3 Cómo se entrega
+
+La forma de entrega solo aparece en la diapositiva 92, no en el `README.md` del proyecto.
+
+**Tabla 9.4**
+
+| Punto | Lo que dice la diapositiva |
+|---|---|
+| Vía | Entrega por correo |
+| Qué se manda | Un correo con el enlace a la entrega en GitHub |
+| A quién | A la dirección de la ponente, `ana.garcia@nextdigital.es`, que es la misma que aparece en su diapositiva de presentación |
+| Peso | Supone el 100 % de la nota |
+| Nota mínima | 5 |
+| Nota máxima | 10, y la parte opcional suma 1,5 puntos sobre lo que se tenga |
+
+Es decir, lo que se entrega es el enlace al repositorio, no un comprimido con el código. De ahí que el historial de commits pese 2,5 puntos: quien corrige va a entrar en GitHub a mirar la secuencia de commits.
+
+Tres requisitos marcados como necesarios en esa misma diapositiva:
+
+**Tabla 9.5**
+
+| Requisito | Detalle |
+|---|---|
+| Commits por fase | Uno en cada fase (rojo, verde y refactor) para que el ciclo se vea en el historial. Basta con hacerlo al principio del desarrollo, a la mitad y al final |
+| Que compile | Entregar un proyecto que compile |
+| Sin tests en rojo | No entregar con tests fallando |
+
+Y la lista de comprobación previa que añade el `README.md` del proyecto:
+
+**Tabla 9.6**
+
+| Comprobación |
+|---|
+| `mvn clean verify` termina en `BUILD SUCCESS` |
+| El historial de commits muestra las fases rojo, verde y refactor |
+| La cobertura en SonarQube es ≥ 80 % y la captura está en el `README.md` |
+| No hay ningún token ni contraseña en el repositorio |
+| Los tests siguen el patrón AAA y tienen nombres que explican el comportamiento |
+
 ## 10. Documentos de esta carpeta
 
 **Tabla 10.1**
