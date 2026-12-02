@@ -62,6 +62,11 @@ Los tres estados posibles son:
 | Cucumber frente a JUnit, y alternativas a los dobles para la BD | F1 (diapositivas 86 y 87) | Verificado |
 | Tabla de frameworks por lenguaje | F1 (diapositiva 42) | Verificado |
 | Qué entregar y criterios de evaluación con sus puntos | F3, contrastado con F1 (diapositiva 92) | Verificado |
+| Cómo se entrega: por correo, con el enlace a GitHub, a `ana.garcia@nextdigital.es`, y que supone el 100 % de la nota | F1 (diapositiva 92), y la dirección coincide con la de F1 (diapositiva 7) | Verificado |
+| La forma de entrega no aparece en el `README.md` | F3, comprobado por búsqueda de "correo", "email", "@", "entrega" y "github" sobre el fichero | Verificado |
+| "Quien corrige va a entrar en GitHub a mirar la secuencia de commits" | Conclusión propia a partir de que se entrega un enlace al repositorio y de que el historial puntúa 2,5 | Deducido |
+| Los tres requisitos necesarios: commits por fase, que compile y sin tests en rojo | F1 (diapositiva 92) | Verificado |
+| Lista de comprobación previa a la entrega | F3, apartado "Antes de entregar" | Verificado |
 
 ## 3. 02-junit5.md
 
