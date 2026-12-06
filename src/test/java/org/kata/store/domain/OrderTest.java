@@ -78,4 +78,18 @@ class OrderTest {
         // Assert
         assertEquals("Cannot change status from DRAFT to DISPATCHED", exception.getMessage());
     }
+
+    @Test
+    void shouldNotMoveBackFromProcessedToDraft() {
+        // Arrange
+        Order order = new Order(1L, 10L, 50.0);
+        order.changeStatusTo(OrderStatus.PROCESSED);
+
+        // Act
+        IllegalStateException exception = assertThrows(IllegalStateException.class,
+                () -> order.changeStatusTo(OrderStatus.DRAFT));
+
+        // Assert
+        assertEquals("Cannot change status from PROCESSED to DRAFT", exception.getMessage());
+    }
 }
