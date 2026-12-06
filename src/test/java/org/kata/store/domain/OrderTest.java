@@ -1,8 +1,11 @@
 package org.kata.store.domain;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /*
  * TODO: Tests unitarios de Order y de su flujo de estados.
@@ -34,5 +37,20 @@ class OrderTest {
 
         // Assert
         assertEquals(OrderStatus.DRAFT, order.getStatus());
+    }
+
+    @ParameterizedTest
+    @ValueSource(doubles = {0, -1, -0.01})
+    void shouldRejectPriceLowerOrEqualThanZero(double invalidPrice) {
+        // Arrange
+        long orderId = 1L;
+        long userId = 10L;
+
+        // Act
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                () -> new Order(orderId, userId, invalidPrice));
+
+        // Assert
+        assertEquals("Price must be greater than 0", exception.getMessage());
     }
 }
