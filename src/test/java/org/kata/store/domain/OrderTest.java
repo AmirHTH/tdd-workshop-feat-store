@@ -2,6 +2,7 @@ package org.kata.store.domain;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -117,5 +118,22 @@ class OrderTest {
 
         // Assert
         assertEquals(OrderStatus.DELIVERED, order.getStatus());
+    }
+
+    @ParameterizedTest
+    @EnumSource(OrderStatus.class)
+    void shouldNotChangeStatusWhenDelivered(OrderStatus newStatus) {
+        // Arrange
+        Order order = new Order(1L, 10L, 50.0);
+        order.changeStatusTo(OrderStatus.PROCESSED);
+        order.changeStatusTo(OrderStatus.DISPATCHED);
+        order.changeStatusTo(OrderStatus.DELIVERED);
+
+        // Act
+        IllegalStateException exception = assertThrows(IllegalStateException.class,
+                () -> order.changeStatusTo(newStatus));
+
+        // Assert
+        assertEquals("Cannot change status from DELIVERED to " + newStatus, exception.getMessage());
     }
 }
