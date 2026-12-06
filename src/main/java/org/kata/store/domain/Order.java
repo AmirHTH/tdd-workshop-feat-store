@@ -35,5 +35,6 @@ public class Order {
     }
 
     public void changeStatusTo(OrderStatus orderStatus) {
+        status = orderStatus;
     }
 }
