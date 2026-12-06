@@ -43,6 +43,10 @@ public class Order {
             status = givenOrderStatus;
             return;
         }
+        if (status == OrderStatus.DISPATCHED && givenOrderStatus == OrderStatus.DELIVERED) {
+            status = givenOrderStatus;
+            return;
+        }
         throw new IllegalStateException(
                 "Cannot change status from " + status + " to " + givenOrderStatus);
     }
