@@ -33,4 +33,7 @@ public class Order {
     public OrderStatus getStatus() {
         return status;
     }
+
+    public void changeStatusTo(OrderStatus orderStatus) {
+    }
 }
