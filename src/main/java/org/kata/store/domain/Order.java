@@ -35,7 +35,7 @@ public class Order {
     }
 
     public void changeStatusTo(OrderStatus givenOrderStatus) {
-        if (givenOrderStatus == OrderStatus.DISPATCHED) {
+        if (givenOrderStatus == OrderStatus.DISPATCHED || givenOrderStatus == OrderStatus.DRAFT) {
             throw new IllegalStateException(
                     "Cannot change status from " + status + " to " + givenOrderStatus);
         }
