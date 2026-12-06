@@ -53,4 +53,16 @@ class OrderTest {
         // Assert
         assertEquals("Price must be greater than 0", exception.getMessage());
     }
+
+    @Test
+    void shouldMoveFromDraftToProcessed() {
+        // Arrange
+        Order order = new Order(1L, 10L, 50.0);
+
+        // Act
+        order.changeStatusTo(OrderStatus.PROCESSED);
+
+        // Assert
+        assertEquals(OrderStatus.PROCESSED, order.getStatus());
+    }
 }
