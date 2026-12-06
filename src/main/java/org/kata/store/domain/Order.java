@@ -34,7 +34,12 @@ public class Order {
         return status;
     }
 
-    public void changeStatusTo(OrderStatus orderStatus) {
-        status = orderStatus;
+    public void changeStatusTo(OrderStatus givenOrderStatus) {
+        if (givenOrderStatus == OrderStatus.DISPATCHED) {
+            throw new IllegalStateException(
+                    "Cannot change status from " + status + " to " + givenOrderStatus);
+        }
+        status = givenOrderStatus;
     }
+
 }
