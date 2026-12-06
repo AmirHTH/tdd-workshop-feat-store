@@ -14,4 +14,9 @@ package org.kata.store.domain;
  * Un @ParameterizedTest te ahorra repetir tests casi iguales.
  */
 public class Order {
+    public Order(long orderId, long userId, double price) {
+    }
+
+    public OrderStatus getStatus() {
+    }
 }
