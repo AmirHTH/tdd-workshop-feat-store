@@ -22,8 +22,12 @@ public class Order {
     public Order(long orderId, long userId, double price) {
         this.orderId = orderId;
         this.userId = userId;
-        this.price = price;
         this.status = OrderStatus.DRAFT;
+
+        if (price <= 0) {
+            throw new IllegalArgumentException("Price must be greater than 0");
+        }
+        this.price = price;
     }
 
     public OrderStatus getStatus() {
