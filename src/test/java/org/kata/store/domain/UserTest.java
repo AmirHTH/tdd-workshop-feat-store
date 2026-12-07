@@ -60,4 +60,19 @@ class UserTest {
         // Assert
         assertEquals("Name is required", exception.getMessage());
     }
+
+    @ParameterizedTest
+    @NullAndEmptySource
+    void shouldRejectNullOrEmptySurname(String invalidSurname) {
+        // Arrange
+        long id = 1L;
+        String name = "Ana";
+
+        // Act
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                () -> new User(id, name, invalidSurname));
+
+        // Assert
+        assertEquals("Surname is required", exception.getMessage());
+    }
 }
