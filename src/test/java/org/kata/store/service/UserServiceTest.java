@@ -73,7 +73,7 @@ class UserServiceTest {
     }
 
     @Test
-    void shouldNotSaveUserWithDuplicatedId() {
+    void shouldNotSaveUserWithDuplicatedId() { 
         // Arrange
         User user = new User(1L, "Ana", "García");
         when(userRepository.existsById(user.id())).thenReturn(true);
