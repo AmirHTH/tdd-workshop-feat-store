@@ -3,12 +3,11 @@ package org.kata.store.domain;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.NullAndEmptySource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 /*
- * TODO: Tests unitarios de User.
- *
  * Ideas de tests:
  *   - shouldCreateUserWithIdNameAndSurname
  *   - shouldRejectEmptyName
@@ -61,6 +60,11 @@ class UserTest {
         assertEquals("Name is required", exception.getMessage());
     }
 
+    /**
+     * Test que verifica que se lanza una excepción al intentar crear un usuario con un apellido nulo o vacío.
+     *
+     * @param invalidSurname el apellido inválido (nulo o vacío) que se probará
+     */
     @ParameterizedTest
     @NullAndEmptySource
     void shouldRejectNullOrEmptySurname(String invalidSurname) {
@@ -74,5 +78,25 @@ class UserTest {
 
         // Assert
         assertEquals("Surname is required", exception.getMessage());
+    }
+
+    /**
+     * Test que verifica que se lanza una excepción al intentar crear un usuario con un id menor o igual a cero.
+     *
+     * @param invalidId el id inválido (menor o igual a cero) que se probará
+     */
+    @ParameterizedTest
+    @ValueSource(longs = {0, -1})
+    void shouldRejectIdLowerOrEqualThanZero(long invalidId) {
+        // Arrange
+        String name = "Ana";
+        String surname = "García";
+
+        // Act
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                () -> new User(invalidId, name, surname));
+
+        // Assert
+        assertEquals("User id must be greater than 0", exception.getMessage());
     }
 }
