@@ -51,5 +51,17 @@ class OrderServiceTest {
         assertEquals(OrderStatus.DRAFT, order.getStatus());
     }
 
+    @Test
+    void shouldRejectOrderForUnknownUser() {
+        // Arrange
+        when(userRepository.existsById(10L)).thenReturn(false);
+        OrderService orderService = new OrderService(userRepository, orderRepository);
 
+        // Act
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                () -> orderService.createOrder(1L, 10L, 50.0));
+
+        // Assert
+        assertEquals("User does not exist", exception.getMessage());
+    }
 }
