@@ -19,7 +19,14 @@ public class Order {
     private double price;
     private OrderStatus status;
 
+
     public Order(long orderId, long userId, double price) {
+        if (orderId <= 0) {
+            throw new IllegalArgumentException("Order id must be greater than 0");
+        }
+        if (userId <= 0) {
+            throw new IllegalArgumentException("User id must be greater than 0");
+        }
         this.orderId = orderId;
         this.userId = userId;
         this.status = OrderStatus.DRAFT;
@@ -34,6 +41,10 @@ public class Order {
         return status;
     }
 
+    public double getPrice() {
+        return price;
+    }
+
     public void changeStatusTo(OrderStatus givenOrderStatus) {
         if (givenOrderStatus.ordinal() != status.ordinal() + 1) {
             throw new IllegalStateException(
@@ -43,7 +54,11 @@ public class Order {
     }
 
 
-    public double getPrice() {
-        return price;
+    public long getUserId() {
+        return userId;
+    }
+
+    public long getOrderId() {
+        return orderId;
     }
 }
