@@ -19,7 +19,7 @@ public record User(long id, String name, String surname) {
     public User {
         requireNotEmpty(name, "Name");
         requireNotEmpty(surname, "Surname");
-        if (id <= SMALLER_VALID_ID) {
+        if (id < SMALLER_VALID_ID) {
             throw new IllegalArgumentException("User id must be greater than 0");
         }
 
