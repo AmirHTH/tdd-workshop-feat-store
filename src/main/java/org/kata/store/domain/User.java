@@ -20,6 +20,9 @@ public class User {
     public User(long id, String name, String surname) {
         requireNotEmpty(name, "Name");
         requireNotEmpty(surname, "Surname");
+        if (id <= 0) {
+            throw new IllegalArgumentException("User id must be greater than 0");
+        }
 
         this.id = id;
         this.name = name;
