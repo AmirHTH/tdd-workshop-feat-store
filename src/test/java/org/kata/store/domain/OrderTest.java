@@ -149,4 +149,34 @@ class OrderTest {
         // Assert
         assertEquals("Cannot change status from DELIVERED to " + newStatus, exception.getMessage());
     }
+
+    @ParameterizedTest
+    @ValueSource(longs = {0, -1})
+    void shouldRejectOrderIdLowerOrEqualThanZero(long invalidOrderId) {
+        // Arrange
+        long userId = 10L;
+        double price = 50.0;
+
+        // Act
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                () -> new Order(invalidOrderId, userId, price));
+
+        // Assert
+        assertEquals("Order id must be greater than 0", exception.getMessage());
+    }
+
+    @ParameterizedTest
+    @ValueSource(longs = {0, -1})
+    void shouldRejectUserIdLowerOrEqualThanZero(long invalidUserId) {
+        // Arrange
+        long orderId = 1L;
+        double price = 50.0;
+
+        // Act
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                () -> new Order(orderId, invalidUserId, price));
+
+        // Assert
+        assertEquals("User id must be greater than 0", exception.getMessage());
+    }
 }
