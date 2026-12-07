@@ -35,9 +35,9 @@ class UserTest {
 
         // Assert
         assertAll(
-                () -> assertEquals(id, user.getId()),
-                () -> assertEquals(name, user.getName()),
-                () -> assertEquals(surname, user.getSurname()));
+                () -> assertEquals(id, user.id()),
+                () -> assertEquals(name, user.name()),
+                () -> assertEquals(surname, user.surname()));
     }
 
     /**
