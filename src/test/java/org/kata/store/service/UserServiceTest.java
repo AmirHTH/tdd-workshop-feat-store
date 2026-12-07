@@ -12,26 +12,21 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
-/*
- * TODO: Tests unitarios de UserService con Mockito.
- *
- * El UserRepository es una dependencia: aquí se sustituye por un mock, nunca por la implementación real.
- *
- * Ideas de tests:
- *   - shouldSaveNewUser                      -> verify(userRepository).save(...)
- *   - shouldRejectUserWithDuplicatedId       -> stub: when(...).thenReturn(true) + assertThrows
- *   - shouldNotSaveUserWithDuplicatedId      -> verify(userRepository, never()).save(any())
- *
- * Pista: puedes crear los mocks con mock(UserRepository.class) o con
- * @ExtendWith(MockitoExtension.class) y @Mock.
+/**
+ * Clase de prueba para UserService.
  */
-
 @ExtendWith(MockitoExtension.class)
 class UserServiceTest {
 
+    /**
+     * Repositorio de usuarios simulado para las pruebas.
+     */
     @Mock
     private UserRepository userRepository;
 
+    /**
+     * Prueba que verifica que se guarda un nuevo usuario correctamente.
+     */
     @Test
     void shouldSaveNewUser() {
         // Arrange
@@ -45,6 +40,9 @@ class UserServiceTest {
         verify(userRepository).save(user);
     }
 
+    /**
+     * Prueba que verifica que se guarda un nuevo usuario correctamente usando el constructor con datos.
+     */
     @Test
     void shouldSaveNewUserConstructor() {
         // Arrange
@@ -57,6 +55,9 @@ class UserServiceTest {
         verify(userRepository).save(any(User.class));
     }
 
+    /**
+     * Prueba que verifica que se lanza una excepción al intentar registrar un usuario con un ID duplicado.
+     */
     @Test
     void shouldRejectUserWithDuplicatedId() {
         // Arrange
@@ -72,6 +73,9 @@ class UserServiceTest {
         assertEquals("User already exists", exception.getMessage());
     }
 
+    /**
+     * Prueba que verifica que se lanza una excepción al intentar registrar un usuario con un ID duplicado usando el constructor con datos.
+     */
     @Test
     void shouldRejectDuplicatedIdWhenRegisteringWithUserData() {
         // Arrange
@@ -86,6 +90,9 @@ class UserServiceTest {
         assertEquals("User already exists", exception.getMessage());
     }
 
+    /**
+     * Prueba que verifica que no se guarda un usuario con un ID duplicado.
+     */
     @Test
     void shouldNotSaveUserWithDuplicatedId() {
         // Arrange

@@ -2,17 +2,22 @@ package org.kata.store.repository;
 
 import org.kata.store.domain.User;
 
-/*
- * TODO: Almacén de usuarios.
- *
- * Es una dependencia de los servicios: en los tests unitarios de los servicios NO uses una implementación
- * real, sustitúyela por un doble de prueba (mock o stub de Mockito, o un fake escrito a mano).
- *
- * Pista: define solo los métodos que tus tests necesiten (por ejemplo, guardar, buscar por id y
- * comprobar si existe). Para la prueba de integración puedes crear una implementación en memoria
- * o, como extra, una con PostgreSQL probada con Testcontainers.
+/**
+ * Interfaz que define las operaciones de persistencia para los usuarios.
  */
 public interface UserRepository {
+        /**
+         * Guarda un usuario en el repositorio.
+         *
+         * @param user el usuario a guardar
+         */
         void save(User user);
+
+        /**
+         * Verifica si existe un usuario con el ID dado.
+         *
+         * @param id el ID del usuario
+         * @return true si el usuario existe, false en caso contrario
+         */
         boolean existsById(long id);
 }
