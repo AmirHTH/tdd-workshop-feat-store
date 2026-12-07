@@ -73,7 +73,21 @@ class UserServiceTest {
     }
 
     @Test
-    void shouldNotSaveUserWithDuplicatedId() { 
+    void shouldRejectDuplicatedIdWhenRegisteringWithUserData() {
+        // Arrange
+        when(userRepository.existsById(1L)).thenReturn(true);
+        UserService userService = new UserService(userRepository);
+
+        // Act
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                () -> userService.register(1L, "Ana", "García"));
+
+        // Assert
+        assertEquals("User already exists", exception.getMessage());
+    }
+
+    @Test
+    void shouldNotSaveUserWithDuplicatedId() {
         // Arrange
         User user = new User(1L, "Ana", "García");
         when(userRepository.existsById(user.id())).thenReturn(true);
