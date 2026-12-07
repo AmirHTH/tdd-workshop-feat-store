@@ -1,5 +1,6 @@
 package org.kata.store.service;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.kata.store.domain.Order;
@@ -38,12 +39,17 @@ class OrderServiceTest {
     @Mock
     OrderRepository orderRepository;
 
+    private OrderService orderService;
+
+    @BeforeEach
+    void setUp() {
+        orderService = new OrderService(userRepository, orderRepository);
+    }
+
     @Test
     void shouldCreateOrderInDraftForExistingUser() {
         // Arrange
-
         when(userRepository.existsById(10L)).thenReturn(true);
-        OrderService orderService = new OrderService(userRepository, orderRepository);
 
         // Act
         Order order = orderService.createOrder(1L, 10L, 50.0);
@@ -52,12 +58,10 @@ class OrderServiceTest {
         assertEquals(OrderStatus.DRAFT, order.getStatus());
     }
 
-
     @Test
     void shouldRejectOrderForUnknownUser() {
         // Arrange
         when(userRepository.existsById(10L)).thenReturn(false);
-        OrderService orderService = new OrderService(userRepository, orderRepository);
 
         // Act
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
@@ -66,6 +70,4 @@ class OrderServiceTest {
         // Assert
         assertEquals("User does not exist", exception.getMessage());
     }
-
-
 }
