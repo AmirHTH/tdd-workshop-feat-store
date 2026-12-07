@@ -18,6 +18,9 @@ public class User {
         if (name == null || name.isEmpty()) {
             throw new IllegalArgumentException("Name is required");
         }
+        if (surname == null || surname.isEmpty()) {
+            throw new IllegalArgumentException("Surname is required");
+        }
         this.id = id;
         this.name = name;
         this.surname = surname;
