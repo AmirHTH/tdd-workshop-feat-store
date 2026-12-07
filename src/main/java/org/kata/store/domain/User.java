@@ -9,21 +9,27 @@ package org.kata.store.domain;
  *   - El nombre y los apellidos son obligatorios: ni nulos ni vacíos.
  *   - Si no se cumple, se lanza una excepción con un mensaje claro.
  */
+/**
+ * Clase que representa un usuario de la tienda.
+ */
 public class User {
     private final long id;
     private final String name;
     private final String surname;
 
     public User(long id, String name, String surname) {
-        if (name == null || name.isEmpty()) {
-            throw new IllegalArgumentException("Name is required");
-        }
-        if (surname == null || surname.isEmpty()) {
-            throw new IllegalArgumentException("Surname is required");
-        }
+        requireNotEmpty(name, "Name");
+        requireNotEmpty(surname, "Surname");
+
         this.id = id;
         this.name = name;
         this.surname = surname;
+    }
+
+    private static void requireNotEmpty(String value, String fieldName) {
+        if (value == null || value.isEmpty()) {
+            throw new IllegalArgumentException(fieldName + " is required");
+        }
     }
 
     public long getId() {
