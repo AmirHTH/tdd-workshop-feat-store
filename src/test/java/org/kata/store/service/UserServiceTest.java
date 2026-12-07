@@ -10,8 +10,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 /*
  * TODO: Tests unitarios de UserService con Mockito.
@@ -71,5 +70,19 @@ class UserServiceTest {
 
         // Assert
         assertEquals("User already exists", exception.getMessage());
+    }
+
+    @Test
+    void shouldNotSaveUserWithDuplicatedId() {
+        // Arrange
+        User user = new User(1L, "Ana", "García");
+        when(userRepository.existsById(user.id())).thenReturn(true);
+        UserService userService = new UserService(userRepository);
+
+        // Act
+        assertThrows(IllegalArgumentException.class, () -> userService.register(user));
+
+        // Assert
+        verify(userRepository, never()).save(any(User.class));
     }
 }
