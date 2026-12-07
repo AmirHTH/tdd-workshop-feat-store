@@ -1,5 +1,9 @@
 package org.kata.store.service;
 
+import org.kata.store.domain.Order;
+import org.kata.store.repository.OrderRepository;
+import org.kata.store.repository.UserRepository;
+
 /*
  * TODO: Registro de pedidos.
  *
@@ -15,4 +19,12 @@ package org.kata.store.service;
  *   - Mock: verify(orderRepository).save(...) para comprobar que el pedido se guarda.
  */
 public class OrderService {
+
+    public OrderService(UserRepository userRepository, OrderRepository orderRepository) {
+    }
+
+    public Order createOrder(long orderId, long userId, double price) {
+        return new Order(orderId, userId, price);
+    }
+
 }
