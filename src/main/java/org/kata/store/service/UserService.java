@@ -22,4 +22,8 @@ public class UserService {
     public void register(long id, String name, String surname) {
         userRepository.save(new User(id, name, surname));
     }
+
+    public void register(User user) {
+        userRepository.save(user);
+    }
 }
