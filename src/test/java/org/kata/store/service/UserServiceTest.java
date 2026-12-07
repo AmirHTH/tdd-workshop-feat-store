@@ -1,5 +1,15 @@
 package org.kata.store.service;
 
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.kata.store.domain.User;
+import org.kata.store.repository.UserRepository;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.verify;
+
 /*
  * TODO: Tests unitarios de UserService con Mockito.
  *
@@ -13,5 +23,22 @@ package org.kata.store.service;
  * Pista: puedes crear los mocks con mock(UserRepository.class) o con
  * @ExtendWith(MockitoExtension.class) y @Mock.
  */
+
+@ExtendWith(MockitoExtension.class)
 class UserServiceTest {
+
+    @Mock
+    private UserRepository userRepository;
+
+    @Test
+    void shouldSaveNewUser() {
+        // Arrange
+        UserService userService = new UserService(userRepository);
+
+        // Act
+        userService.register(1L, "Ana", "García");
+
+        // Assert
+        verify(userRepository).save(any(User.class));
+    }
 }
