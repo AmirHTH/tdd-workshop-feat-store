@@ -42,4 +42,8 @@ public class Order {
         status = givenOrderStatus;
     }
 
+
+    public double getPrice() {
+        return price;
+    }
 }

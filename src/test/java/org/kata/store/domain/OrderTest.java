@@ -5,8 +5,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 /*
  * TODO: Tests unitarios de Order y de su flujo de estados.
@@ -53,6 +52,20 @@ class OrderTest {
 
         // Assert
         assertEquals("Price must be greater than 0", exception.getMessage());
+    }
+
+    @ParameterizedTest
+    @ValueSource(doubles = {1, 2.5, 100, Double.MAX_VALUE})
+    void shouldAcceptPriceOverZero(double validPrice) {
+        // Arrange
+        long orderId = 1L;
+        long userId = 10L;
+
+        // Act
+        Order order = new Order(orderId, userId, validPrice);
+
+        // Assert
+        assertEquals(validPrice, order.getPrice());
     }
 
     @Test
