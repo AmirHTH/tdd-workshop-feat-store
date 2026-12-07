@@ -19,11 +19,15 @@ public class UserService {
         this.userRepository = userRepository;
     }
 
+    public void register(User user) {
+        if (userRepository.existsById(user.id())) {
+            throw new IllegalArgumentException("User already exists");
+        }
+        userRepository.save(user);
+    }
+
     public void register(long id, String name, String surname) {
         userRepository.save(new User(id, name, surname));
     }
 
-    public void register(User user) {
-        userRepository.save(user);
-    }
 }
