@@ -14,27 +14,20 @@ package org.kata.store.domain;
  * Un @ParameterizedTest te ahorra repetir tests casi iguales.
  */
 public class Order {
-    private long orderId;
-    private long userId;
-    private double price;
+    private final long orderId;
+    private final long userId;
+    private final double price;
     private OrderStatus status;
 
-
     public Order(long orderId, long userId, double price) {
-        if (orderId <= 0) {
-            throw new IllegalArgumentException("Order id must be greater than 0");
-        }
-        if (userId <= 0) {
-            throw new IllegalArgumentException("User id must be greater than 0");
-        }
+        requireGreaterThanZero(orderId, "Order id");
+        requireGreaterThanZero(userId, "User id");
+        requireGreaterThanZero(price, "Price");
+
         this.orderId = orderId;
         this.userId = userId;
-        this.status = OrderStatus.DRAFT;
-
-        if (price <= 0) {
-            throw new IllegalArgumentException("Price must be greater than 0");
-        }
         this.price = price;
+        this.status = OrderStatus.DRAFT;
     }
 
     public OrderStatus getStatus() {
@@ -45,20 +38,25 @@ public class Order {
         return price;
     }
 
-    public void changeStatusTo(OrderStatus givenOrderStatus) {
-        if (givenOrderStatus.ordinal() != status.ordinal() + 1) {
-            throw new IllegalStateException(
-                    "Cannot change status from " + status + " to " + givenOrderStatus);
-        }
-        status = givenOrderStatus;
-    }
-
-
     public long getUserId() {
         return userId;
     }
 
     public long getOrderId() {
         return orderId;
+    }
+
+    private static void requireGreaterThanZero(double value, String fieldName) {
+        if (value <= 0) {
+            throw new IllegalArgumentException(fieldName + " must be greater than 0");
+        }
+    }
+
+    public void changeStatusTo(OrderStatus givenOrderStatus) {
+        if (givenOrderStatus.ordinal() != status.ordinal() + 1) {
+            throw new IllegalStateException(
+                    "Cannot change status from " + status + " to " + givenOrderStatus);
+        }
+        status = givenOrderStatus;
     }
 }
