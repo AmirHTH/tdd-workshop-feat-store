@@ -7,6 +7,7 @@ package org.kata.store.domain;
  * Permite cambiar el estado del pedido siguiendo un flujo específico.
  */
 public class Order {
+    public static final int ZERO = 0; // un poco forzado... pero nos sirve para ejemplo de test de valor mágico
     private final long orderId;
     private final long userId;
     private final double price;
@@ -54,7 +55,7 @@ public class Order {
      * @throws IllegalArgumentException si el valor es menor o igual a 0.
      */
     private static void requireGreaterThanZero(double value, String fieldName) {
-        if (value <= 0) {
+        if (value <= ZERO) {
             throw new IllegalArgumentException(fieldName + " must be greater than 0");
         }
     }

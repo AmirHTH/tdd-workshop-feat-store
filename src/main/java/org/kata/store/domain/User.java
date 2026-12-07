@@ -1,10 +1,13 @@
 package org.kata.store.domain;
 
 
+
+
 /**
  * Clase que representa un usuario de la tienda.
  */
 public record User(long id, String name, String surname) {
+    public static final int SMALLER_VALID_ID = 1;
     /**
      * Constructor de la clase User.
      *
@@ -16,7 +19,7 @@ public record User(long id, String name, String surname) {
     public User {
         requireNotEmpty(name, "Name");
         requireNotEmpty(surname, "Surname");
-        if (id <= 0) {
+        if (id <= SMALLER_VALID_ID) {
             throw new IllegalArgumentException("User id must be greater than 0");
         }
 
