@@ -7,8 +7,11 @@ import org.kata.store.repository.UserRepository;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 /*
  * TODO: Tests unitarios de UserService con Mockito.
@@ -34,6 +37,19 @@ class UserServiceTest {
     void shouldSaveNewUser() {
         // Arrange
         UserService userService = new UserService(userRepository);
+        User user = new User(1L, "Ana", "García");
+
+        // Act
+        userService.register(user);
+
+        // Assert
+        verify(userRepository).save(user);
+    }
+
+    @Test
+    void shouldSaveNewUserConstructor() {
+        // Arrange
+        UserService userService = new UserService(userRepository);
 
         // Act
         userService.register(1L, "Ana", "García");
@@ -41,4 +57,5 @@ class UserServiceTest {
         // Assert
         verify(userRepository).save(any(User.class));
     }
+
 }
