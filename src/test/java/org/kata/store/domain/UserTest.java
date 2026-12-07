@@ -16,8 +16,14 @@ import static org.junit.jupiter.api.Assertions.*;
  *
  * Pista: assertThrows(...) te devuelve la excepción, así puedes comprobar también su mensaje.
  */
+/**
+ * Clase de pruebas unitarias para la clase User.
+ */
 class UserTest {
 
+    /**
+     * Test que verifica que se puede crear un usuario con un id, nombre y apellidos válidos.
+     */
     @Test
     void shouldCreateUserWithIdNameAndSurname() {
         // Arrange
@@ -35,6 +41,11 @@ class UserTest {
                 () -> assertEquals(surname, user.getSurname()));
     }
 
+    /**
+     * Test que verifica que se lanza una excepción al intentar crear un usuario con un nombre nulo o vacío.
+     *
+     * @param invalidName el nombre inválido (nulo o vacío) que se probará
+     */
     @ParameterizedTest
     @NullAndEmptySource
     void shouldRejectNullOrEmptyName(String invalidName) {
@@ -49,7 +60,4 @@ class UserTest {
         // Assert
         assertEquals("Name is required", exception.getMessage());
     }
-
-
-
 }
