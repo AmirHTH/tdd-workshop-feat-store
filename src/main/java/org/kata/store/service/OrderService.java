@@ -19,11 +19,16 @@ import org.kata.store.repository.UserRepository;
  *   - Mock: verify(orderRepository).save(...) para comprobar que el pedido se guarda.
  */
 public class OrderService {
+    private final UserRepository userRepository;
 
     public OrderService(UserRepository userRepository, OrderRepository orderRepository) {
+        this.userRepository = userRepository;
     }
 
     public Order createOrder(long orderId, long userId, double price) {
+        if (!userRepository.existsById(userId)) {
+            throw new IllegalArgumentException("User does not exist");
+        }
         return new Order(orderId, userId, price);
     }
 

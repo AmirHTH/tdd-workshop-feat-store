@@ -39,9 +39,10 @@ class OrderServiceTest {
     OrderRepository orderRepository;
 
     @Test
-    void shouldCreateOrderInDraftStatus() {
+    void shouldCreateOrderInDraftForExistingUser() {
         // Arrange
 
+        when(userRepository.existsById(10L)).thenReturn(true);
         OrderService orderService = new OrderService(userRepository, orderRepository);
 
         // Act
@@ -50,6 +51,7 @@ class OrderServiceTest {
         // Assert
         assertEquals(OrderStatus.DRAFT, order.getStatus());
     }
+
 
     @Test
     void shouldRejectOrderForUnknownUser() {
@@ -64,4 +66,6 @@ class OrderServiceTest {
         // Assert
         assertEquals("User does not exist", exception.getMessage());
     }
+
+
 }
