@@ -38,7 +38,8 @@ public class OrderService {
     }
 
     public void advanceOrder(long orderId) {
-        Order order = orderRepository.findById(orderId).orElseThrow();
+        Order order = orderRepository.findById(orderId)
+                .orElseThrow(() -> new IllegalArgumentException("Order does not exist"));
         if (order.getStatus() == OrderStatus.DELIVERED) {
             throw new IllegalStateException("Order already delivered");
         }
