@@ -12,7 +12,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 /*
  * TODO: Tests unitarios de OrderService con Mockito.
@@ -69,5 +69,18 @@ class OrderServiceTest {
 
         // Assert
         assertEquals("User does not exist", exception.getMessage());
+    }
+
+    @Test
+    void shouldNotSaveOrderWhenUserDoesNotExist() {
+        // Arrange
+        when(userRepository.existsById(10L)).thenReturn(false);
+
+        // Act
+        assertThrows(IllegalArgumentException.class,
+                () -> orderService.createOrder(1L, 10L, 50.0));
+
+        // Assert
+        verify(orderRepository, never()).save(any(Order.class));
     }
 }
