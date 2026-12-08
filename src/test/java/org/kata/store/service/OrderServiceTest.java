@@ -83,4 +83,16 @@ class OrderServiceTest {
         // Assert
         verify(orderRepository, never()).save(any(Order.class));
     }
+
+    @Test
+    void shouldSaveOrderWhenCreated() {
+        // Arrange
+        when(userRepository.existsById(10L)).thenReturn(true);
+
+        // Act
+        Order order = orderService.createOrder(1L, 10L, 50.0);
+
+        // Assert
+        verify(orderRepository).save(order);
+    }
 }
