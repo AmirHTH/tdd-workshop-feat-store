@@ -44,5 +44,6 @@ public class OrderService {
         }
         OrderStatus nextStatus = OrderStatus.values()[order.getStatus().ordinal() + 1];
         order.changeStatusTo(nextStatus);
+        orderRepository.save(order);
     }
 }
