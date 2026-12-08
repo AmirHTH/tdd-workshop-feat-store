@@ -19,3 +19,10 @@
 #       | DRAFT      | PROCESSED  |
 #       | PROCESSED  | DISPATCHED |
 #       | DISPATCHED | DELIVERED  |
+
+Feature: Registro de pedidos
+
+  Scenario: Un pedido nuevo empieza en borrador
+    Given un usuario con id 6 llamado "Ofelia" "Morales Oscuros"
+    When el usuario 6 crea el pedido 666 de 66.6 euros
+    Then el pedido 666 está en estado "DRAFT"
