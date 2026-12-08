@@ -96,11 +96,11 @@ La nota máxima es 10 y para aprobar hace falta un 5.
 
 ## Antes de entregar
 
-- [ ] `mvn clean verify` termina en `BUILD SUCCESS`.
-- [ ] El historial de commits muestra las fases rojo, verde y refactor.
-- [ ] La cobertura en SonarQube es ≥ 80 % y la captura está en este README.
-- [ ] No hay ningún token ni contraseña en el repositorio.
-- [ ] Los tests siguen el patrón AAA y tienen nombres que explican el comportamiento.
+- [x] `mvn clean verify` termina en `BUILD SUCCESS`.
+- [x] El historial de commits muestra las fases rojo, verde y refactor.
+- [x] La cobertura en SonarQube es ≥ 80 % y la captura está en este README.
+- [x] No hay ningún token ni contraseña en el repositorio.
+- [x] Los tests siguen el patrón AAA y tienen nombres que explican el comportamiento.
 
 ## Material de referencia del taller
 
@@ -120,5 +120,9 @@ Tenéis las diapositivas subidas en la raíz de este proyecto ;)
 Tienes ejemplos resueltos de Mockito, Cucumber y Testcontainers en la rama `feat/tennis` de este repositorio.
 
 ## Mi captura de SonarQube
+![Cobertura en SonarQube OVERALL](docs/sonar-overall-kata-store.png)
 
-<!-- Sustituye esta línea por tu captura: ![Cobertura en SonarQube](docs/sonar.png) -->
+---
+
+![Cobertura en SonarQube NEW CODE](docs/sonar-kata-store.png)
+
