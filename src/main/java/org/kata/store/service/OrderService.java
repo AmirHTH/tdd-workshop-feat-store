@@ -37,8 +37,10 @@ public class OrderService {
         return order;
     }
 
+
     public void advanceOrder(long orderId) {
         Order order = orderRepository.findById(orderId).orElseThrow();
-        order.changeStatusTo(OrderStatus.PROCESSED);
+        OrderStatus nextStatus = OrderStatus.values()[order.getStatus().ordinal() + 1];
+        order.changeStatusTo(nextStatus);
     }
 }
