@@ -33,21 +33,37 @@ import static org.mockito.Mockito.*;
  *   - Stub: la dependencia devuelve un valor fijo y compruebas el resultado (estado).
  *   - Mock: compruebas con verify que el servicio llamó a la dependencia (comportamiento).
  */
+/**
+ * Clase de prueba para OrderService.
+ */
 @ExtendWith(MockitoExtension.class)
 class OrderServiceTest {
 
+    /**
+     * Repositorio de usuarios simulado para las pruebas.
+     */
     @Mock
     UserRepository userRepository;
+
+    /**
+     * Repositorio de pedidos simulado para las pruebas.
+     */
     @Mock
     OrderRepository orderRepository;
 
     private OrderService orderService;
 
+    /**
+     * Crea el servicio con los repositorios simulados antes de cada prueba.
+     */
     @BeforeEach
     void setUp() {
         orderService = new OrderService(userRepository, orderRepository);
     }
 
+    /**
+     * Prueba que verifica que un pedido nuevo para un usuario existente queda en estado DRAFT.
+     */
     @Test
     void shouldCreateOrderInDraftForExistingUser() {
         // Arrange
@@ -60,6 +76,9 @@ class OrderServiceTest {
         assertEquals(OrderStatus.DRAFT, order.getStatus());
     }
 
+    /**
+     * Prueba que verifica que se lanza una excepción al crear un pedido para un usuario que no existe.
+     */
     @Test
     void shouldRejectOrderForUnknownUser() {
         // Arrange
@@ -73,6 +92,9 @@ class OrderServiceTest {
         assertEquals("User does not exist", exception.getMessage());
     }
 
+    /**
+     * Prueba que verifica que no se guarda ningún pedido cuando el usuario no existe.
+     */
     @Test
     void shouldNotSaveOrderWhenUserDoesNotExist() {
         // Arrange
@@ -86,6 +108,9 @@ class OrderServiceTest {
         verify(orderRepository, never()).save(any(Order.class));
     }
 
+    /**
+     * Prueba que verifica que el pedido se guarda en el repositorio al crearlo.
+     */
     @Test
     void shouldSaveOrderWhenCreated() {
         // Arrange
@@ -98,6 +123,9 @@ class OrderServiceTest {
         verify(orderRepository).save(order);
     }
 
+    /**
+     * Prueba que verifica que un pedido en DRAFT avanza a PROCESSED.
+     */
     @Test
     void shouldAdvanceOrderFromDraftToProcessed() {
         // Arrange
@@ -111,6 +139,9 @@ class OrderServiceTest {
         assertEquals(OrderStatus.PROCESSED, order.getStatus());
     }
 
+    /**
+     * Prueba que verifica que un pedido en PROCESSED avanza a DISPATCHED.
+     */
     @Test
     void shouldAdvanceOrderFromProcessedToDispatched() {
         // Arrange
@@ -125,6 +156,9 @@ class OrderServiceTest {
         assertEquals(OrderStatus.DISPATCHED, order.getStatus());
     }
 
+    /**
+     * Prueba que verifica que se lanza una excepción al intentar avanzar un pedido ya entregado.
+     */
     @Test
     void shouldNotAdvanceDeliveredOrder() {
         // Arrange
@@ -142,6 +176,9 @@ class OrderServiceTest {
         assertEquals("Order already delivered", exception.getMessage());
     }
 
+    /**
+     * Prueba que verifica que el pedido se guarda en el repositorio después de avanzar de estado.
+     */
     @Test
     void shouldSaveOrderAfterAdvancing() {
         // Arrange
@@ -155,6 +192,9 @@ class OrderServiceTest {
         verify(orderRepository).save(order);
     }
 
+    /**
+     * Prueba que verifica que se lanza una excepción al intentar avanzar un pedido que no existe.
+     */
     @Test
     void shouldRejectAdvanceWhenOrderNotFound() {
         // Arrange
