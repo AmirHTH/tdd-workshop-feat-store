@@ -141,4 +141,17 @@ class OrderServiceTest {
         // Assert
         assertEquals("Order already delivered", exception.getMessage());
     }
+
+    @Test
+    void shouldSaveOrderAfterAdvancing() {
+        // Arrange
+        Order order = new Order(1L, 10L, 50.0);
+        when(orderRepository.findById(1L)).thenReturn(Optional.of(order));
+
+        // Act
+        orderService.advanceOrder(1L);
+
+        // Assert
+        verify(orderRepository).save(order);
+    }
 }
