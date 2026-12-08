@@ -10,6 +10,8 @@ import org.kata.store.repository.UserRepository;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.*;
@@ -94,5 +96,18 @@ class OrderServiceTest {
 
         // Assert
         verify(orderRepository).save(order);
+    }
+
+    @Test
+    void shouldAdvanceOrderFromDraftToProcessed() {
+        // Arrange
+        Order order = new Order(1L, 10L, 50.0);
+        when(orderRepository.findById(1L)).thenReturn(Optional.of(order));
+
+        // Act
+        orderService.advanceOrder(1L);
+
+        // Assert
+        assertEquals(OrderStatus.PROCESSED, order.getStatus());
     }
 }
