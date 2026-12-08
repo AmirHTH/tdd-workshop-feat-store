@@ -37,9 +37,11 @@ public class OrderService {
         return order;
     }
 
-
     public void advanceOrder(long orderId) {
         Order order = orderRepository.findById(orderId).orElseThrow();
+        if (order.getStatus() == OrderStatus.DELIVERED) {
+            throw new IllegalStateException("Order already delivered");
+        }
         OrderStatus nextStatus = OrderStatus.values()[order.getStatus().ordinal() + 1];
         order.changeStatusTo(nextStatus);
     }
