@@ -2,6 +2,8 @@ package org.kata.store.repository;
 
 import org.kata.store.domain.Order;
 
+import java.util.Optional;
+
 /*
  * TODO: Almacén de pedidos.
  *
@@ -12,5 +14,7 @@ import org.kata.store.domain.Order;
  */
 public interface OrderRepository {
         void save(Order order);
+
+        Optional<Order> findById(long l);
 
 }
