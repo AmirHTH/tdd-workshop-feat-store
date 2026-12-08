@@ -12,9 +12,23 @@ import java.util.Optional;
  * Pista: con verify() de Mockito puedes comprobar que el servicio guarda el pedido con los datos correctos,
  * y con never() que NO lo guarda cuando la validación falla.
  */
+/**
+ * Requisitos:
+ *   - Guardar un pedido.
+ *   - Buscar un pedido por id.
+ */
 public interface OrderRepository {
-        void save(Order order);
 
-        Optional<Order> findById(long l);
+    /**
+     * Guarda un pedido.
+     * @param order el pedido a guardar
+     */
+    void save(Order order);
 
+    /**
+     * Busca un pedido por id.
+     * @param id id del pedido
+     * @return Optional con el pedido si existe, o vacío si no existe.
+     */
+    Optional<Order> findById(long id);
 }
