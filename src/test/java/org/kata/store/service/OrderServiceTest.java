@@ -124,4 +124,21 @@ class OrderServiceTest {
         // Assert
         assertEquals(OrderStatus.DISPATCHED, order.getStatus());
     }
+
+    @Test
+    void shouldNotAdvanceDeliveredOrder() {
+        // Arrange
+        Order order = new Order(1L, 10L, 50.0);
+        order.changeStatusTo(OrderStatus.PROCESSED);
+        order.changeStatusTo(OrderStatus.DISPATCHED);
+        order.changeStatusTo(OrderStatus.DELIVERED);
+        when(orderRepository.findById(1L)).thenReturn(Optional.of(order));
+
+        // Act
+        IllegalStateException exception = assertThrows(IllegalStateException.class,
+                () -> orderService.advanceOrder(1L));
+
+        // Assert
+        assertEquals("Order already delivered", exception.getMessage());
+    }
 }
