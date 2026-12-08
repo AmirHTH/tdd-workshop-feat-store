@@ -154,4 +154,17 @@ class OrderServiceTest {
         // Assert
         verify(orderRepository).save(order);
     }
+
+    @Test
+    void shouldRejectAdvanceWhenOrderNotFound() {
+        // Arrange
+        when(orderRepository.findById(1L)).thenReturn(Optional.empty());
+
+        // Act
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                () -> orderService.advanceOrder(1L));
+
+        // Assert
+        assertEquals("Order does not exist", exception.getMessage());
+    }
 }
