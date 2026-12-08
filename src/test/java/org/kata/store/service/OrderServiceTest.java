@@ -110,4 +110,18 @@ class OrderServiceTest {
         // Assert
         assertEquals(OrderStatus.PROCESSED, order.getStatus());
     }
+
+    @Test
+    void shouldAdvanceOrderFromProcessedToDispatched() {
+        // Arrange
+        Order order = new Order(1L, 10L, 50.0);
+        order.changeStatusTo(OrderStatus.PROCESSED);
+        when(orderRepository.findById(1L)).thenReturn(Optional.of(order));
+
+        // Act
+        orderService.advanceOrder(1L);
+
+        // Assert
+        assertEquals(OrderStatus.DISPATCHED, order.getStatus());
+    }
 }
